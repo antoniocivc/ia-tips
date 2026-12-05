@@ -21,6 +21,27 @@ Os três blocos ajudam a identificar o que falta antes da execução. Por exempl
 3. Responda se a IA pedir uma decisão importante. Se quiser mudar algo, peça o ajuste no mesmo chat para receber o prompt completo revisado.
 4. Copie o prompt gerado para outro chat, preencha os campos entre colchetes que pedirem dados e anexe os materiais mencionados. Nesse segundo chat, a IA executa a tarefa.
 
+### Como instalar e usar a skill
+
+A pasta [`skills/gerar-prompts-aim/`](skills/gerar-prompts-aim/) contém o [`SKILL.md`](skills/gerar-prompts-aim/SKILL.md) no formato [Agent Skills](https://agentskills.io/specification). Copie a pasta inteira para instalar localmente ou compacte somente essa pasta para fazer upload.
+
+| Ferramenta | Instalação e uso |
+| --- | --- |
+| **ChatGPT** | Em um workspace elegível, abra **Plugins → Habilidades → Adicionar**. Use **Criar pelo editor** para criar a partir do `SKILL.md` ou **Enviar do computador** para importar a skill. Depois, peça para usar **gerar-prompts-aim**. A disponibilidade depende do plano e do workspace. Se a aba estiver indisponível, use o prompt original abaixo. [Documentação do ChatGPT](https://help.openai.com/pt-br/articles/20001066-skills-in-chatgpt) |
+| **Codex** | Copie a pasta para `~/.agents/skills/` para uso pessoal ou `.agents/skills/` na raiz do projeto. Selecione a skill na sessão ou peça para usá-la pelo nome. [Documentação do Codex](https://developers.openai.com/codex/skills) |
+| **Claude no navegador** | Em **Customize → Skills → Create skill → Upload a skill**, envie o ZIP e ative a skill. [Documentação do Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) |
+| **Claude Code** | Copie a pasta para `~/.claude/skills/` ou para `.claude/skills/` no projeto. Digite `/gerar-prompts-aim` seguido da tarefa. [Documentação do Claude Code](https://code.claude.com/docs/en/skills) |
+| **GitHub Copilot CLI** | Copie a pasta para `~/.copilot/skills/` ou para `.github/skills/` no projeto. Digite `/gerar-prompts-aim` seguido da tarefa. [Documentação do GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+| **Outros chats de IA** | Cole o prompt original abaixo em um chat novo e siga os passos da seção **Como usar**. |
+
+No PowerShell, execute a partir da raiz do repositório para criar o ZIP com a pasta da skill na raiz do arquivo.
+
+```powershell
+Compress-Archive -Path .\skills\gerar-prompts-aim -DestinationPath .\gerar-prompts-aim.zip
+```
+
+Para testar, peça “Use a skill gerar-prompts-aim para criar um prompt de comparação de notebooks para estudar SRE e DevOps”. A resposta deve trazer os três blocos AIM em um único bloco copiável.
+
 ### Prompt original
 
 ```text
